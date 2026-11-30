@@ -70,6 +70,7 @@
             pictureBox_place.Size = new Size(1000, 900);
             pictureBox_place.TabIndex = 0;
             pictureBox_place.TabStop = false;
+            pictureBox_place.Paint += pictureBox_place_Paint;
             // 
             // groupBox2
             // 
@@ -91,7 +92,7 @@
             numericUpDown_lenWinLine.Font = new Font("Times New Roman", 13.8F);
             numericUpDown_lenWinLine.Location = new Point(271, 88);
             numericUpDown_lenWinLine.Maximum = new decimal(new int[] { 4000, 0, 0, 0 });
-            numericUpDown_lenWinLine.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            numericUpDown_lenWinLine.Minimum = new decimal(new int[] { 3, 0, 0, 0 });
             numericUpDown_lenWinLine.Name = "numericUpDown_lenWinLine";
             numericUpDown_lenWinLine.Size = new Size(163, 34);
             numericUpDown_lenWinLine.TabIndex = 9;
@@ -113,13 +114,14 @@
             // 
             numericUpDown_M.Font = new Font("Times New Roman", 13.8F);
             numericUpDown_M.Location = new Point(322, 35);
-            numericUpDown_M.Maximum = new decimal(new int[] { 4000, 0, 0, 0 });
-            numericUpDown_M.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            numericUpDown_M.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
+            numericUpDown_M.Minimum = new decimal(new int[] { 3, 0, 0, 0 });
             numericUpDown_M.Name = "numericUpDown_M";
             numericUpDown_M.Size = new Size(112, 34);
             numericUpDown_M.TabIndex = 7;
             numericUpDown_M.TextAlign = HorizontalAlignment.Center;
             numericUpDown_M.Value = new decimal(new int[] { 20, 0, 0, 0 });
+            numericUpDown_M.ValueChanged += numericUpDown_M_ValueChanged;
             // 
             // label2
             // 
@@ -135,14 +137,15 @@
             // 
             numericUpDown_N.Font = new Font("Times New Roman", 13.8F);
             numericUpDown_N.Location = new Point(160, 35);
-            numericUpDown_N.Maximum = new decimal(new int[] { 4000, 0, 0, 0 });
-            numericUpDown_N.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            numericUpDown_N.Maximum = new decimal(new int[] { 1000, 0, 0, 0 });
+            numericUpDown_N.Minimum = new decimal(new int[] { 3, 0, 0, 0 });
             numericUpDown_N.Name = "numericUpDown_N";
             numericUpDown_N.Size = new Size(112, 34);
             numericUpDown_N.TabIndex = 5;
             numericUpDown_N.TextAlign = HorizontalAlignment.Center;
             numericUpDown_N.UpDownAlign = LeftRightAlignment.Left;
             numericUpDown_N.Value = new decimal(new int[] { 20, 0, 0, 0 });
+            numericUpDown_N.ValueChanged += numericUpDown_N_ValueChanged;
             // 
             // label1
             // 
@@ -174,6 +177,7 @@
             button_reset.TabIndex = 1;
             button_reset.Text = "Сброс";
             button_reset.UseVisualStyleBackColor = true;
+            button_reset.Click += button_reset_Click;
             // 
             // button_start
             // 
@@ -184,6 +188,7 @@
             button_start.TabIndex = 0;
             button_start.Text = "Начать игру";
             button_start.UseVisualStyleBackColor = true;
+            button_start.Click += button_start_Click;
             // 
             // groupBox4
             // 
