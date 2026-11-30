@@ -1,13 +1,20 @@
+using System.Windows.Forms;
+
 namespace Big_CrossZero
 {
     public partial class Form1 : Form
     {
+        Service service;
         public Form1()
         {
             InitializeComponent();
+            service = new Service((int)numericUpDown_N.Value,(int)numericUpDown_M.Value, pictureBox_place.Width, pictureBox_place.Height);
             radioButton_1vs1.Checked = true;
             numericUpDown_M_ValueChanged(null, null);
             numericUpDown_M_ValueChanged(null, null);
+            //обработчики клавиш для движения по полю
+            this.KeyPreview = true;//чтобы контроллы не перехватили управление
+            this.KeyDown += Form1_KeyDown;
         }
 
         private void pictureBox_place_Paint(object sender, PaintEventArgs e)
@@ -15,6 +22,7 @@ namespace Big_CrossZero
             Graphics g = e.Graphics;
             g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
             g.Clear(Color.White);
+            service.DrawGrid(g, pictureBox_place.Width, pictureBox_place.Height);
         }
 
         private void numericUpDown_N_ValueChanged(object sender, EventArgs e)
@@ -26,8 +34,14 @@ namespace Big_CrossZero
                 numericUpDown_lenWinLine.Value = numericUpDown_lenWinLine.Minimum;
             }
             numericUpDown_lenWinLine.Maximum = val;
+            //изменяем поле
+            service.ResetGamePlace((int)numericUpDown_N.Value, (int)numericUpDown_M.Value, pictureBox_place.Width, pictureBox_place.Height);
             //перерисовываем поле
             pictureBox_place.Invalidate();
+
+            //из-за этой кнопки, клавиши перестают реагировать
+            this.ActiveControl = null;//снять фокус с кнопки
+            this.Focus();//возвращаем фокус форме
         }
 
         private void numericUpDown_M_ValueChanged(object sender, EventArgs e)
@@ -39,8 +53,14 @@ namespace Big_CrossZero
                 numericUpDown_lenWinLine.Value = numericUpDown_lenWinLine.Minimum;
             }
             numericUpDown_lenWinLine.Maximum = val;
+            //изменяем поле
+            service.ResetGamePlace((int)numericUpDown_N.Value, (int)numericUpDown_M.Value, pictureBox_place.Width, pictureBox_place.Height);
             //перерисовываем поле
             pictureBox_place.Invalidate();
+
+            //из-за этой кнопки, клавиши перестают реагировать
+            this.ActiveControl = null;//снять фокус с кнопки
+            this.Focus();//возвращаем фокус форме
         }
 
         private void button_start_Click(object sender, EventArgs e)
@@ -52,6 +72,10 @@ namespace Big_CrossZero
             //замораживаем выбор соперника
             radioButton_1vs1.Enabled = false;
             radioButton_vsBot.Enabled = false;
+
+            //из-за этой кнопки, клавиши перестают реагировать
+            this.ActiveControl = null;//снять фокус с кнопки
+            this.Focus();//возвращаем фокус форме
         }
 
         private void button_reset_Click(object sender, EventArgs e)
@@ -63,6 +87,49 @@ namespace Big_CrossZero
             //размораживаем выбор соперника
             radioButton_1vs1.Enabled = true;
             radioButton_vsBot.Enabled = true;
+            service.ResetGamePlace((int)numericUpDown_N.Value, (int)numericUpDown_M.Value, pictureBox_place.Width, pictureBox_place.Height);
+            pictureBox_place.Invalidate();
+
+            //из-за этой кнопки, клавиши перестают реагировать
+            this.ActiveControl = null;//снять фокус с кнопки
+            this.Focus();//возвращаем фокус форме
+        }
+
+        //обработчик события клавиш для движения по игровому полю
+        private void Form1_KeyDown(object? sender, KeyEventArgs e)
+        {
+            switch (e.KeyCode)
+            {
+                case Keys.Left:
+                    {
+                        if (service.MoveLeft(pictureBox_place.Width, pictureBox_place.Height))
+                            pictureBox_place.Invalidate();
+                        e.Handled = true;//чтобы до контролла, который в фокусе ничего не дошло
+                    }
+                ; break;
+                case Keys.Right:
+                    {
+                        if (service.MoveRight(pictureBox_place.Width, pictureBox_place.Height))
+                            pictureBox_place.Invalidate();
+                        e.Handled = true;//чтобы до контролла, который в фокусе ничего не дошло
+                    }
+                ; break;
+                case Keys.Up:
+                    {
+                        if (service.MoveUp(pictureBox_place.Width, pictureBox_place.Height))
+                            pictureBox_place.Invalidate();
+                        e.Handled = true;//чтобы до контролла, который в фокусе ничего не дошло
+                    }
+                ; break;
+                case Keys.Down:
+                    {
+                        if (service.MoveDown(pictureBox_place.Width, pictureBox_place.Height))
+                            pictureBox_place.Invalidate();
+                        e.Handled = true;//чтобы до контролла, который в фокусе ничего не дошло
+                    }
+                ; break;
+
+            }
         }
     }
 }
