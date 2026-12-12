@@ -6,6 +6,7 @@ namespace Big_CrossZero
     {
         Service service;
         bool IsFinishGame;
+        bool IsLearningNetwork;
         public Form1()
         {
             InitializeComponent();
@@ -18,6 +19,7 @@ namespace Big_CrossZero
             this.KeyDown += Form1_KeyDown;
             IsFinishGame = true;
             button_reset.Enabled = false;
+            IsLearningNetwork = false;
         }
 
         private void pictureBox_place_Paint(object sender, PaintEventArgs e)
@@ -68,6 +70,14 @@ namespace Big_CrossZero
 
         private void button_start_Click(object sender, EventArgs e)
         {
+            if (radioButton_vsBot.Checked&&!IsLearningNetwork)
+            { 
+                RequestSizeKernel form=new RequestSizeKernel();
+                form.ShowDialog();
+                int SizeKernel=form.SizeKernel;
+                form.Dispose();
+                IsLearningNetwork = true;
+            }
             service.Start((int)numericUpDown_lenWinLine.Value);//говорим сервисы, что начало игры -> установка текущего хода для крестиков
             IsFinishGame=false;
             //замораживаем счетчики изменения параметров во время игры
