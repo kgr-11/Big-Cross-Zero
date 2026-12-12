@@ -5,16 +5,19 @@ namespace Big_CrossZero
     public partial class Form1 : Form
     {
         Service service;
+        bool IsFinishGame;
         public Form1()
         {
             InitializeComponent();
-            service = new Service((int)numericUpDown_N.Value,(int)numericUpDown_M.Value, pictureBox_place.Width, pictureBox_place.Height);
+            service = new Service((int)numericUpDown_N.Value, (int)numericUpDown_M.Value, pictureBox_place.Width, pictureBox_place.Height);
             radioButton_1vs1.Checked = true;
             numericUpDown_M_ValueChanged(null, null);
             numericUpDown_M_ValueChanged(null, null);
             //обработчики клавиш дл€ движени€ по полю
             this.KeyPreview = true;//чтобы контроллы не перехватили управление
             this.KeyDown += Form1_KeyDown;
+            IsFinishGame = true;
+            button_reset.Enabled = false;
         }
 
         private void pictureBox_place_Paint(object sender, PaintEventArgs e)
@@ -65,6 +68,8 @@ namespace Big_CrossZero
 
         private void button_start_Click(object sender, EventArgs e)
         {
+            service.Start((int)numericUpDown_lenWinLine.Value);//говорим сервисы, что начало игры -> установка текущего хода дл€ крестиков
+            IsFinishGame=false;
             //замораживаем счетчики изменени€ параметров во врем€ игры
             numericUpDown_N.Enabled = false;
             numericUpDown_M.Enabled = false;
@@ -72,7 +77,8 @@ namespace Big_CrossZero
             //замораживаем выбор соперника
             radioButton_1vs1.Enabled = false;
             radioButton_vsBot.Enabled = false;
-
+            button_start.Enabled = false;
+            button_reset.Enabled = true;
             //из-за этой кнопки, клавиши перестают реагировать
             this.ActiveControl = null;//сн€ть фокус с кнопки
             this.Focus();//возвращаем фокус форме
@@ -87,6 +93,8 @@ namespace Big_CrossZero
             //размораживаем выбор соперника
             radioButton_1vs1.Enabled = true;
             radioButton_vsBot.Enabled = true;
+            button_start.Enabled = true;
+            button_reset.Enabled = false;
             service.ResetGamePlace((int)numericUpDown_N.Value, (int)numericUpDown_M.Value, pictureBox_place.Width, pictureBox_place.Height);
             pictureBox_place.Invalidate();
 
@@ -131,5 +139,26 @@ namespace Big_CrossZero
 
             }
         }
+
+
+        // обработчик нажати€ на игровое поле - он же возможность делать ходы
+        private void pictureBox_place_MouseClick(object sender, MouseEventArgs e)
+        {
+            if (IsFinishGame)
+                return;
+            // 1. считываем координаты курсора
+
+            bool result = service.MakeMove(e.Location,pictureBox_place.Width,pictureBox_place.Height, out string result_game);
+            if (result)
+            {
+                IsFinishGame = true;
+                MessageBox.Show("»гра закончена!\nѕобедили " + result_game, "¬нимание!", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            pictureBox_place.Invalidate();
+            // 2. отдаем функции: она делает ход в соответсвии чей сейчас ход+ провер€ет конец игры + переход хода
+            // 3. если функци€ вернула true игра закончена - побелил тот, чей сейчас ход
+        }
+        //надо сделать:
+        // 2. определение индексов курсора
     }
 }

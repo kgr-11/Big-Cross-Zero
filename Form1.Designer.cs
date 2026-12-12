@@ -71,6 +71,7 @@
             pictureBox_place.TabIndex = 0;
             pictureBox_place.TabStop = false;
             pictureBox_place.Paint += pictureBox_place_Paint;
+            pictureBox_place.MouseClick += pictureBox_place_MouseClick;
             // 
             // groupBox2
             // 
@@ -98,7 +99,7 @@
             numericUpDown_lenWinLine.TabIndex = 9;
             numericUpDown_lenWinLine.TextAlign = HorizontalAlignment.Center;
             numericUpDown_lenWinLine.UpDownAlign = LeftRightAlignment.Left;
-            numericUpDown_lenWinLine.Value = new decimal(new int[] { 20, 0, 0, 0 });
+            numericUpDown_lenWinLine.Value = new decimal(new int[] { 5, 0, 0, 0 });
             // 
             // label3
             // 
@@ -120,7 +121,7 @@
             numericUpDown_M.Size = new Size(112, 34);
             numericUpDown_M.TabIndex = 7;
             numericUpDown_M.TextAlign = HorizontalAlignment.Center;
-            numericUpDown_M.Value = new decimal(new int[] { 20, 0, 0, 0 });
+            numericUpDown_M.Value = new decimal(new int[] { 10, 0, 0, 0 });
             numericUpDown_M.ValueChanged += numericUpDown_M_ValueChanged;
             // 
             // label2
@@ -144,7 +145,7 @@
             numericUpDown_N.TabIndex = 5;
             numericUpDown_N.TextAlign = HorizontalAlignment.Center;
             numericUpDown_N.UpDownAlign = LeftRightAlignment.Left;
-            numericUpDown_N.Value = new decimal(new int[] { 20, 0, 0, 0 });
+            numericUpDown_N.Value = new decimal(new int[] { 10, 0, 0, 0 });
             numericUpDown_N.ValueChanged += numericUpDown_N_ValueChanged;
             // 
             // label1

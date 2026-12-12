@@ -28,16 +28,55 @@ namespace Big_CrossZero
                 }
             }
         }
-
-        
-
-
-        //функция расчета координат по пережанным индексам элемента
-        private static Point CulculationPoint(int i, int j)
+        public static void DrawElement(Graphics g, int[,] game_place, int index_i_start, int index_i_finish, int index_j_start, int index_j_finish, int widthControll, int heightControll)
         {
-            // j- координата x
-            // i- координата y
-            return new Point(j * lenBorder, i * lenBorder);
+            int N = index_i_finish + 1 - index_i_start;
+            int M = index_j_finish + 1 - index_j_start;
+            if(N*lenBorder<heightControll)
+                heightControll=N*lenBorder;
+            if (M * lenBorder < widthControll)
+                widthControll = M * lenBorder;
+            using (Pen penCross = new Pen(Color.FromArgb(255, 255, 0, 0), 4.0f))
+            using (Pen penZero = new Pen(Color.FromArgb(255, 0, 0, 255), 4.0f))
+            {
+                for (int i = index_i_start; i <= index_i_finish; i++)
+                {
+                    for (int j = index_j_start; j <= index_j_finish; j++)
+                    {
+                        if (game_place[i, j] == 0)
+                            continue;
+                        int shift = 8;
+                        //координаты текущей клетки
+                        PointF leftTop = new PointF((float)widthControll / M *j, (float)heightControll / N * i);
+
+                        PointF rightTop = new PointF((float)widthControll/M*(j+1), (float)heightControll / N * i);
+
+                        PointF leftBottom = new PointF((float)widthControll / M * j, (float)heightControll / N * (i+1));
+
+
+                        PointF rightBottom = new PointF((float)widthControll / M * (j + 1), (float)heightControll / N * (i+1));
+
+                        switch (game_place[i, j])
+                        {
+                            case -1:
+                                {
+                                    //рисует нолик
+                                    g.DrawEllipse(penZero, leftTop.X + shift, leftTop.Y + shift, (lenBorder - 2 * shift),
+                                        (lenBorder - 2 * shift));
+                                }
+                                ; break;
+                            case 1:
+                                {
+                                    //рисует крестик
+                                    g.DrawLine(penCross, leftTop.X + shift, leftTop.Y + shift, rightBottom.X - shift, rightBottom.Y - shift);
+                                    g.DrawLine(penCross, rightTop.X - shift, rightTop.Y + shift, leftBottom.X + shift, leftBottom.Y - shift);
+                                }
+                                ; break;
+                        }
+
+                    }
+                }
+            }
         }
 
     }
